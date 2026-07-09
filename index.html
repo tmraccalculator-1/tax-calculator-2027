@@ -61,31 +61,31 @@
             .print-header {
                 background: #ffffff;
                 color: #0f172a;
-                padding: 1.5rem 1rem 1rem;
+                padding: 0.5rem;
                 text-align: center;
                 border-bottom: 2px solid #e2e8f0;
             }
             .print-header h2 {
                 color: #1e293b;
-                font-size: 1.5rem;
+                font-size: 1.25rem;
                 font-weight: 800;
-                margin-top: 0.5rem;
+                margin-top: 0.25rem;
                 letter-spacing: -0.025em;
             }
+            /* Compact print sections to fit on one page */
             .print-section {
                 background: white;
-                border-radius: 12px;
-                margin: 1.5rem;
-                padding: 1.75rem;
+                border-radius: 8px;
+                margin: 0.5rem 1rem;
+                padding: 0.75rem 1rem;
                 border: 1px solid #f1f5f9;
-                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
             }
             .print-section h3 {
-                font-size: 1.125rem;
+                font-size: 1rem;
                 font-weight: 700;
                 color: #0f172a;
-                margin: 0 0 1.25rem;
-                padding-bottom: 0.75rem;
+                margin: 0 0 0.5rem;
+                padding-bottom: 0.25rem;
                 border-bottom: 2px solid #f1f5f9;
                 display: flex;
                 align-items: center;
@@ -94,25 +94,25 @@
             .print-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-                gap: 1.5rem;
+                gap: 0.5rem 1.5rem;
             }
             .slab-table {
                 width: 100%;
                 border-collapse: separate;
                 border-spacing: 0;
-                margin: 1rem 0;
-                font-size: 0.875rem;
+                margin: 0.5rem 0;
+                font-size: 0.8rem;
             }
             .slab-table th {
                 background-color: #f8fafc;
                 color: #475569;
                 font-weight: 700;
-                padding: 1rem;
+                padding: 0.5rem;
                 text-align: left;
                 border-bottom: 1px solid #e2e8f0;
             }
             .slab-table td {
-                padding: 1rem;
+                padding: 0.5rem;
                 border-bottom: 1px solid #f1f5f9;
                 color: #334155;
             }
@@ -139,10 +139,12 @@
                 transform: translateY(0);
             }
             @media print {
+                @page { size: auto; margin: 5mm; }
                 body * { visibility: hidden; }
                 #printableDashboard, #printableDashboard * { visibility: visible; }
                 #printableDashboard {
                     position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; box-shadow: none;
+                    font-size: 0.9em;
                 }
                 .no-print { display: none !important; }
             }
@@ -154,9 +156,10 @@
                 
                 <!-- Header -->
                 <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-100 pb-8 mb-8 gap-6">
-                    <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Corporate Logo" class="h-16 object-contain" crossorigin="anonymous"/>
+                    <!-- FIXED LOGO: Rounded corners but full width (object-contain) -->
+                    <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Corporate Logo" class="h-16 w-auto rounded-2xl object-contain shadow-sm border border-slate-100 bg-white" crossorigin="anonymous"/>
                     <div class="text-center sm:text-right">
-                        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Tax Assessment Systems</h1>
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">TMRAC Tax Calculators</h1>
                         <p class="text-sm font-bold text-indigo-600 mt-2 uppercase tracking-widest">Financial Year 2027</p>
                     </div>
                 </div>
@@ -230,7 +233,6 @@
                             </label>
                             <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
                                 <span class="text-sm font-bold text-slate-700">Medical Allowance</span>
-                                <!-- Changed: Removed 'checked' attribute so it is off by default -->
                                 <span class="switch"><input type="checkbox" id="salariedMedical" onchange="toggleMedicalInput()"><span class="slider"></span></span>
                             </label>
                         </div>
@@ -387,11 +389,12 @@
                     </div>
                     
                     <div id="printableDashboard" class="bg-white">
-                        <!-- Changed: Shorter header without the problematic CSS filter -->
+                        <!-- Header updated for smaller footprint and rounded logo -->
                         <div class="print-header">
-                            <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Logo" class="mx-auto h-14 object-contain mb-2" crossorigin="anonymous">
-                            <h2>Corporate Tax Evaluation Dossier</h2>
-                            <p class="mt-1 text-slate-500 text-xs font-mono tracking-wider">System Audit Log Timestamp: <span id="generatedDate"></span></p>
+                            <!-- FIXED PRINT LOGO: Rounded corners but full width (object-contain) -->
+                            <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Logo" class="mx-auto h-12 w-auto rounded-xl object-contain mb-1 bg-white px-2" crossorigin="anonymous">
+                            <h2>TAX CALCULATION REPORT</h2>
+                            <p class="mt-0 text-slate-500 text-[10px] font-mono tracking-wider">System Audit Log Timestamp: <span id="generatedDate"></span></p>
                         </div>
                         
                         <div id="printAccountParams" class="print-section">
@@ -400,9 +403,9 @@
                                 Account Parameters
                             </h3>
                             <div class="print-grid text-sm">
-                                <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Entity Title</strong> <span id="outTaxpayerName" class="font-bold text-slate-900 text-base"></span></p>
-                                <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">National ID / NTN Link</strong> <span id="outTaxpayerCnic" class="font-mono font-bold text-slate-900 text-base"></span></p>
-                                <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Assessed Category</strong> <span id="outCalculatorType" class="font-bold text-indigo-700 text-base"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Entity Title</strong> <span id="outTaxpayerName" class="font-bold text-slate-900 text-sm"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">National ID / NTN Link</strong> <span id="outTaxpayerCnic" class="font-mono font-bold text-slate-900 text-sm"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Assessed Category</strong> <span id="outCalculatorType" class="font-bold text-indigo-700 text-sm"></span></p>
                             </div>
                         </div>
 
@@ -416,11 +419,11 @@
                                         Assessment Computation Summary
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Taxable Revenues</strong> PKR <span id="nsOutIncome" class="font-mono font-bold text-base"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Total Assessed Tax</strong> <span class="font-mono font-black text-xl text-indigo-800" id="nsTotalTax"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Normal Block Tax</strong> PKR <span id="nsNormalTax" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Sec 4AB Surcharge (10%)</strong> PKR <span id="nsSurcharge" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Sec 4C Super Tax (10%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Taxable Revenues</strong> PKR <span id="nsOutIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Assessed Tax</strong> <span class="font-mono font-black text-lg text-indigo-800" id="nsTotalTax"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Normal Block Tax</strong> PKR <span id="nsNormalTax" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Sec 4AB Surcharge (10%)</strong> PKR <span id="nsSurcharge" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Sec 4C Super Tax (10%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -450,11 +453,11 @@
                                         Salaried Remuneration Components
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Annualized Gross</strong> PKR <span id="sDashIncomeAnnual" class="font-mono font-bold text-base"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Monthly Structural Gross</strong> PKR <span id="sDashIncomeMonthly" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Medical Exempt Margin</strong> PKR <span id="sDashMedical" class="font-mono font-semibold"></span></p>
-                                        <p id="sDashOtherExemptWrapper" class="hidden"><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Auto/Other Exemptions</strong> PKR <span id="sDashOtherExempt" class="font-mono font-semibold text-emerald-700"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Net Statutory Tax Base</strong> PKR <span id="sDashTaxable" class="font-mono font-black text-indigo-800 text-lg"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Annualized Gross</strong> PKR <span id="sDashIncomeAnnual" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Structural Gross</strong> PKR <span id="sDashIncomeMonthly" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Medical Exempt Margin</strong> PKR <span id="sDashMedical" class="font-mono font-semibold"></span></p>
+                                        <p id="sDashOtherExemptWrapper" class="hidden"><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Auto/Other Exemptions</strong> PKR <span id="sDashOtherExempt" class="font-mono font-semibold text-emerald-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Statutory Tax Base</strong> PKR <span id="sDashTaxable" class="font-mono font-black text-indigo-800 text-base"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -476,21 +479,21 @@
                                         <tfoot>
                                             <tr>
                                                 <td colspan="3"></td>
-                                                <td class="font-extrabold text-slate-600 uppercase text-xs tracking-wider">Gross Yearly Liability:</td>
-                                                <td class="font-black text-right text-indigo-800 font-mono text-xl" id="sDashTax"></td>
+                                                <td class="font-extrabold text-slate-600 uppercase text-[10px] tracking-wider">Gross Yearly Liability:</td>
+                                                <td class="font-black text-right text-indigo-800 font-mono text-base" id="sDashTax"></td>
                                             </tr>
                                             <tr>
                                                 <td colspan="3"></td>
-                                                <td class="font-bold text-slate-500 uppercase text-xs tracking-wider border-none">Apportioned Monthly Tax:</td>
-                                                <td class="font-bold text-right text-slate-700 font-mono text-lg border-none" id="sDashMonthlyTax"></td>
+                                                <td class="font-bold text-slate-500 uppercase text-[10px] tracking-wider border-none">Apportioned Monthly Tax:</td>
+                                                <td class="font-bold text-right text-slate-700 font-mono text-sm border-none" id="sDashMonthlyTax"></td>
                                             </tr>
                                         </tfoot>
                                     </table>
                                 </div>
                                 <div class="print-section bg-slate-50/80 border-slate-200">
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Net Annual Retention</strong> PKR <span id="sDashNetAnnual" class="font-mono font-black text-slate-900 text-xl"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Net Monthly Take-Home</strong> <span class="font-mono font-black text-emerald-700 text-2xl block mt-1">PKR <span id="sDashNetMonthly"></span></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Annual Retention</strong> PKR <span id="sDashNetAnnual" class="font-mono font-black text-slate-900 text-base"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Monthly Take-Home</strong> <span class="font-mono font-black text-emerald-700 text-lg block mt-1">PKR <span id="sDashNetMonthly"></span></span></p>
                                     </div>
                                 </div>
                             </div>
@@ -503,8 +506,8 @@
                                         Property Rent Assessment Dossier
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Declared Rent Valuation</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-base"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Gross Assessed Rental Tax</strong> <span id="rSummaryTax" class="font-mono font-black text-xl text-amber-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Declared Rent Valuation</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Gross Assessed Rental Tax</strong> <span id="rSummaryTax" class="font-mono font-black text-lg text-amber-700"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -534,8 +537,8 @@
                                         Provincial Agrarian Revenue Log
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Total Produce Revenues</strong> PKR <span id="agriSummaryIncome" class="font-mono font-bold text-base"></span></p>
-                                        <p><strong class="text-slate-500 block text-xs uppercase tracking-widest mb-1">Apportioned Land Tax Obligation</strong> <span id="agriSummaryTax" class="font-mono font-black text-xl text-emerald-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Produce Revenues</strong> PKR <span id="agriSummaryIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Apportioned Land Tax Obligation</strong> <span id="agriSummaryTax" class="font-mono font-black text-lg text-emerald-700"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -558,7 +561,7 @@
                             </div>
                         </div>
                         
-                        <div class="px-6 py-8 text-center text-slate-400 text-xs font-semibold tracking-widest uppercase">
+                        <div class="px-6 py-4 text-center text-slate-400 text-[10px] font-semibold tracking-widest uppercase">
                             <p>This document constitutes an automated audit transcript generated under corporate evaluation modules for tax year 2027.</p>
                         </div>
                     </div>
