@@ -168,7 +168,7 @@
                 <div class="mb-10 flex flex-wrap justify-center bg-slate-100/80 p-2 rounded-2xl gap-2 shadow-inner">
                     <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="salaried">Salaried</button>
                     <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="non-salaried">Individual / AOP</button>
-                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="rent">Rent Block</button>
+                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="rent">Rent </button>
                     <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="agricultural">Agricultural</button>
                 </div>
 
@@ -255,21 +255,21 @@
                             </div>
                         </div>
 
-                        <button onclick="calculateSalariedTax()" class="action-button w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-indigo-600/30">Run Salaried Analytics</button>
+                        <button onclick="calculateSalariedTax()" class="action-button w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-indigo-600/30">Run Salaried Report </button>
                     </div>
 
                     <!-- Non-Salaried Section -->
                     <div id="non-salariedCalculator" class="calculator-section hidden opacity-0">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="h-8 w-1.5 bg-blue-600 rounded-full"></div>
-                            <h2 class="text-xl font-extrabold text-slate-900">Individual / AOP Business Metrics</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">Individual / AOP Business </h2>
                         </div>
                         <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-100 flex flex-wrap gap-8 shadow-sm">
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
                                 <input type="radio" name="nonSalariedMode" value="forward" checked onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Compute Tax From Income
                             </label>
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="nonSalariedMode" value="reverse" onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Gross Income From Tax
+                                <input type="radio" name="nonSalariedMode" value="reverse" onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Compute Income From Tax
                             </label>
                         </div>
                         <div id="nonSalariedIncomeInputWrapper" class="mb-8">
@@ -280,7 +280,7 @@
                             <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Target Tax Assessment Baseline (PKR)</label>
                             <input type="number" id="nonSalariedKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all calc-input" placeholder="Enter computed tax baseline"/>
                         </div>
-                        <button onclick="calculateNonSalariedTax()" class="action-button w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-blue-600/30">Run Business Analytics</button>
+                        <button onclick="calculateNonSalariedTax()" class="action-button w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-blue-600/30">Run Business Report </button>
                     </div>
 
                     <!-- Rent Section -->
@@ -298,7 +298,7 @@
                             </label>
                         </div>
                         <div id="rentIncomeInputWrapper" class="mb-6">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Annual Rental Yield (PKR)</label>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Annual Rental  (PKR)</label>
                             <input type="number" id="rentIncome" placeholder="Enter total annual rent income" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input"/>
                         </div>
                         <div id="rentTaxInputWrapper" class="mb-6 hidden">
@@ -311,7 +311,7 @@
                                 <span class="switch"><input type="checkbox" id="rentNotInATL"><span class="slider"></span></span>
                             </label>
                         </div>
-                        <button onclick="calculateRentTax()" class="action-button w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-amber-500/30">Run Rental Analytics</button>
+                        <button onclick="calculateRentTax()" class="action-button w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-amber-500/30">Run Rental Report </button>
                     </div>
 
                     <!-- Agricultural Section -->
@@ -322,21 +322,21 @@
                         </div>
                         <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-100 flex flex-wrap gap-8 shadow-sm">
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="agriculturalMode" value="forward" checked onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Compute Land Tax
+                                <input type="radio" name="agriculturalMode" value="forward" checked onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Compute Income From Tax
                             </label>
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="agriculturalMode" value="reverse" onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Gross Yield From Tax
+                                <input type="radio" name="agriculturalMode" value="reverse" onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Compute Tax From Income
                             </label>
                         </div>
                         <div id="agriculturalIncomeInputWrapper" class="mb-8">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Agricultural Revenue Yield (PKR)</label>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Agricultural Income (PKR)</label>
                             <input type="number" placeholder="Enter annual land profits" id="agriculturalIncome" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input"/>
                         </div>
                         <div id="agriculturalTaxInputWrapper" class="mb-8 hidden">
                             <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Paid Provincial Agricultural Tax (PKR)</label>
                             <input type="number" placeholder="Enter settled tax liability" id="agriculturalKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input"/>
                         </div>
-                        <button onclick="calculateAgriculturalTax()" class="action-button w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-emerald-600/30">Run Crop Yield Analytics</button>
+                        <button onclick="calculateAgriculturalTax()" class="action-button w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-emerald-600/30">Run Agricultural Report </button>
                     </div>
                 </div>
 
@@ -534,7 +534,7 @@
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                                        Provincial Agrarian Revenue Log
+                                        Punjab Agricultural Calculation Report
                                     </h3>
                                     <div class="print-grid text-sm">
                                         <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Produce Revenues</strong> PKR <span id="agriSummaryIncome" class="font-mono font-bold text-sm"></span></p>
@@ -608,7 +608,7 @@
                     inputLabel.innerText = "Target Tax Amount Input (PKR)";
                     inputField.placeholder = "Enter calculated tax amount...";
                 } else {
-                    inputLabel.innerText = "Salary Revenue Input (PKR)";
+                    inputLabel.innerText = "Salary Amount (PKR)";
                     inputField.placeholder = "0.00";
                 }
             });
