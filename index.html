@@ -7,7 +7,145 @@
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
         <style>
+            :root {
+                --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+                --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+            .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+            /* Custom Animations */
+            @keyframes slideInFade {
+                0% { opacity: 0; transform: translateY(15px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes popIn {
+                0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+                60% { opacity: 1; }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes floatBlob {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                33% { transform: translate(30px, -40px) scale(1.08); }
+                66% { transform: translate(-25px, 25px) scale(0.95); }
+            }
+            @keyframes gradientShift {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+            @keyframes shimmer {
+                0% { background-position: -400px 0; }
+                100% { background-position: 400px 0; }
+            }
+            @keyframes rippleEffect {
+                0% { transform: scale(0); opacity: 0.45; }
+                100% { transform: scale(2.8); opacity: 0; }
+            }
+            @keyframes pulseGlow {
+                0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+                50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+            }
+            @keyframes underlineGrow {
+                0% { transform: scaleX(0); }
+                100% { transform: scaleX(1); }
+            }
+            @keyframes countBounce {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.06); }
+                100% { transform: scale(1); }
+            }
+            @keyframes spinSlow {
+                to { transform: rotate(360deg); }
+            }
+
+            .animate-enter {
+                animation: popIn 0.35s var(--ease-spring) forwards;
+            }
+            .animate-enter-delay-1 { animation-delay: 0.04s; opacity: 0; }
+            .animate-enter-delay-2 { animation-delay: 0.08s; opacity: 0; }
+            .animate-enter-delay-3 { animation-delay: 0.12s; opacity: 0; }
+            .animate-enter-delay-4 { animation-delay: 0.16s; opacity: 0; }
+
+            .bg-animated-mesh {
+                background: linear-gradient(120deg, #eef2ff, #f8fafc, #eff6ff, #f5f3ff);
+                background-size: 300% 300%;
+                animation: gradientShift 18s ease infinite;
+            }
+            .blob {
+                position: absolute;
+                border-radius: 9999px;
+                filter: blur(70px);
+                opacity: 0.35;
+                animation: floatBlob 16s var(--ease-smooth) infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .hover-lift {
+                transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-smooth);
+                will-change: transform;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px) scale(1.015);
+                box-shadow: 0 22px 30px -8px rgba(0, 0, 0, 0.14), 0 10px 12px -6px rgba(0, 0, 0, 0.06);
+            }
+            .hover-lift:active {
+                transform: translateY(-1px) scale(0.985);
+                transition-duration: 0.06s;
+            }
+            .input-pop {
+                transition: transform 0.15s var(--ease-spring), box-shadow 0.15s var(--ease-smooth), border-color 0.15s ease;
+            }
+            .input-pop:focus {
+                transform: scale(1.015);
+            }
+
+            /* Ripple */
+            .ripple-btn { position: relative; overflow: hidden; }
+            .ripple-span {
+                position: absolute;
+                border-radius: 9999px;
+                background: rgba(255,255,255,0.6);
+                transform: scale(0);
+                animation: rippleEffect 0.4s ease-out;
+                pointer-events: none;
+            }
+
+            /* Sliding tab pill */
+            #tabPillIndicator {
+                position: absolute;
+                top: 8px;
+                bottom: 8px;
+                left: 8px;
+                border-radius: 12px;
+                background: #1e293b;
+                box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.4);
+                transition: transform 0.28s var(--ease-spring), width 0.28s var(--ease-spring);
+                z-index: 0;
+            }
+            .calc-tab-btn { position: relative; z-index: 1; }
+
+            /* Animated number */
+            .count-bounce { animation: countBounce 0.28s var(--ease-spring); }
+
+            /* Card glow border on hover */
+            .glow-card {
+                transition: box-shadow 0.25s var(--ease-smooth), border-color 0.25s ease, transform 0.25s var(--ease-smooth);
+            }
+            .glow-card:hover {
+                border-color: rgba(99, 102, 241, 0.35);
+                box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.12), 0 20px 40px -12px rgba(15, 23, 42, 0.15);
+            }
+
+            /* Spinner used in loaders */
+            .spin-slow { animation: spinSlow 1.2s linear infinite; }
+
+            /* Switches */
             .switch {
                 position: relative;
                 display: inline-block;
@@ -27,7 +165,7 @@
                 right: 0;
                 bottom: 0;
                 background-color: #cbd5e1;
-                transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: background-color .3s ease;
                 border-radius: 9999px;
             }
             .slider:before {
@@ -38,7 +176,7 @@
                 left: 3px;
                 bottom: 3px;
                 background-color: white;
-                transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: transform .22s var(--ease-spring), box-shadow .15s ease;
                 border-radius: 50%;
                 box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             }
@@ -48,6 +186,7 @@
             input:checked + .slider:before {
                 transform: translateX(20px);
             }
+
             #unifiedResultsDashboard {
                 background: white;
                 border-radius: 20px;
@@ -55,9 +194,14 @@
                 border: 1px solid #e2e8f0;
                 margin-top: 2.5rem;
                 overflow: hidden;
-                transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+                transform: translateY(14px) scale(0.98);
+                transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-spring);
             }
-            /* Updated Print Header for a shorter, cleaner look */
+            #unifiedResultsDashboard:not(.opacity-0) {
+                transform: translateY(0) scale(1);
+            }
+            
+            /* Print Header */
             .print-header {
                 background: #ffffff;
                 color: #0f172a;
@@ -72,7 +216,6 @@
                 margin-top: 0.25rem;
                 letter-spacing: -0.025em;
             }
-            /* Compact print sections to fit on one page */
             .print-section {
                 background: white;
                 border-radius: 8px;
@@ -123,21 +266,12 @@
                 border-top: 1px solid #e2e8f0;
             }
             .calculator-section {
-                transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+                transition: opacity 0.15s ease-in-out, transform 0.15s ease-in-out;
             }
             .calculator-section.opacity-0 {
                 transform: translateY(10px);
             }
-            .action-button {
-                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-            .action-button:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-            }
-            .action-button:active {
-                transform: translateY(0);
-            }
+            
             @media print {
                 @page { size: auto; margin: 5mm; }
                 body * { visibility: hidden; }
@@ -150,37 +284,43 @@
             }
         </style>
     </head>
-    <body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
-        <div class="min-h-screen flex items-center justify-center p-4 md:p-8">
-            <div class="bg-white shadow-2xl rounded-[2rem] p-6 md:p-10 w-full max-w-5xl border border-slate-100">
+    <body class="bg-animated-mesh font-sans text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900 relative overflow-x-hidden">
+        <div class="blob w-72 h-72 bg-indigo-300 -top-10 -left-10" style="animation-delay: 0s;"></div>
+        <div class="blob w-80 h-80 bg-blue-300 top-1/3 -right-16" style="animation-delay: -6s;"></div>
+        <div class="blob w-64 h-64 bg-purple-200 bottom-0 left-1/4" style="animation-delay: -11s;"></div>
+        <div class="min-h-screen flex items-center justify-center p-4 md:p-8 relative z-10">
+            <div class="animate-enter bg-white/90 backdrop-blur-xl shadow-2xl rounded-[2rem] p-6 md:p-10 w-full max-w-5xl border border-slate-100">
                 
                 <!-- Header -->
                 <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-100 pb-8 mb-8 gap-6">
-                    <!-- FIXED LOGO: Rounded corners but full width (object-contain) -->
-                    <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Corporate Logo" class="h-16 w-auto rounded-2xl object-contain shadow-sm border border-slate-100 bg-white" crossorigin="anonymous"/>
+                    <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Corporate Logo" class="hover-lift h-16 w-auto rounded-2xl object-contain shadow-sm border border-slate-100 bg-white" crossorigin="anonymous"/>
                     <div class="text-center sm:text-right">
                         <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">TMRAC Tax Calculators</h1>
-                        <p class="text-sm font-bold text-indigo-600 mt-2 uppercase tracking-widest">Financial Year 2027</p>
+                        <p class="text-sm font-bold text-indigo-600 mt-2 uppercase tracking-widest relative inline-block">
+                            Financial Year 2027
+                            <span class="absolute left-0 -bottom-1 h-0.5 w-full bg-indigo-500 origin-left" style="animation: underlineGrow 0.35s var(--ease-spring) 0.2s both;"></span>
+                        </p>
                     </div>
                 </div>
 
                 <!-- Calculator Navigation -->
-                <div class="mb-10 flex flex-wrap justify-center bg-slate-100/80 p-2 rounded-2xl gap-2 shadow-inner">
-                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="salaried">Salaried</button>
-                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="non-salaried">Individual / AOP</button>
-                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="rent">Rent </button>
-                    <button class="calc-tab-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-all duration-200" data-calculator="agricultural">Agricultural</button>
+                <div class="mb-10 relative flex flex-wrap justify-center bg-slate-100/80 p-2 rounded-2xl gap-2 shadow-inner">
+                    <div id="tabPillIndicator"></div>
+                    <button class="calc-tab-btn ripple-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-colors duration-200" data-calculator="salaried">Salaried</button>
+                    <button class="calc-tab-btn ripple-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-colors duration-200" data-calculator="non-salaried">Individual / Business</button>
+                    <button class="calc-tab-btn ripple-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-colors duration-200" data-calculator="rent">Property Rent</button>
+                    <button class="calc-tab-btn ripple-btn flex-1 min-w-[130px] px-5 py-3 rounded-xl font-bold text-sm transition-colors duration-200" data-calculator="agricultural">Agricultural</button>
                 </div>
 
                 <!-- Taxpayer Info Toggle Section -->
-                <div class="mb-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="mb-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm animate-enter animate-enter-delay-1 glow-card">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                            Taxpayer Identification
+                            Your Details (Optional)
                         </h3>
                         <label class="flex items-center gap-3 cursor-pointer">
-                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Include in Report</span>
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Show in Report</span>
                             <span class="switch">
                                 <input type="checkbox" id="toggleTaxpayerInfo" onchange="toggleTaxpayerFields()">
                                 <span class="slider"></span>
@@ -188,47 +328,47 @@
                         </label>
                     </div>
                     
-                    <div id="taxpayerFieldsWrapper" class="grid grid-cols-1 md:grid-cols-2 gap-5 transition-all duration-300">
+                    <div id="taxpayerFieldsWrapper" class="grid grid-cols-1 md:grid-cols-2 gap-5 transition-all duration-200" style="transition-timing-function: var(--ease-spring);">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Full Name (Optional)</label>
-                            <input type="text" id="taxpayerName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all duration-150" placeholder="e.g. Muhammad Yasir"/>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Full Name</label>
+                            <input type="text" id="taxpayerName" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all duration-150 input-pop" placeholder="e.g. Muhammad Yasir"/>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">CNIC / Registration NTN (Optional)</label>
-                            <input type="text" id="taxpayerCnic" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all duration-150" placeholder="XXXXX-XXXXXXX-X"/>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">CNIC / NTN</label>
+                            <input type="text" id="taxpayerCnic" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white transition-all duration-150 input-pop" placeholder="XXXXX-XXXXXXX-X"/>
                         </div>
                     </div>
                 </div>
 
                 <!-- Calculator Container -->
-                <div class="relative bg-slate-50/50 rounded-3xl border border-slate-100 p-6 md:p-8 mb-8 shadow-sm">
+                <div class="relative bg-slate-50/50 rounded-3xl border border-slate-100 p-6 md:p-8 mb-8 shadow-sm animate-enter animate-enter-delay-2">
                     
                     <!-- Salaried Section -->
                     <div id="salariedCalculator" class="calculator-section">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="h-8 w-1.5 bg-indigo-600 rounded-full"></div>
-                            <h2 class="text-xl font-extrabold text-slate-900">Salaried Income Structure</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">Salary Calculator</h2>
                         </div>
                         
                         <!-- Primary Input -->
                         <div class="mb-6">
-                            <label id="salariedInputLabel" class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 text-indigo-700 transition-all duration-300">Salary Revenue Input</label>
+                            <label id="salariedInputLabel" class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 text-indigo-700 transition-all duration-200">Your Salary Amount</label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
                                     <span class="text-indigo-400 text-xl font-bold">Rs.</span>
                                 </div>
-                                <input type="number" placeholder="0.00" id="salariedIncome" class="w-full bg-indigo-50/30 border-2 border-indigo-100 rounded-2xl pl-16 pr-6 py-5 text-2xl md:text-3xl text-indigo-900 font-extrabold placeholder-indigo-200 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all calc-input shadow-inner"/>
+                                <input type="number" placeholder="0" id="salariedIncome" class="w-full bg-indigo-50/30 border-2 border-indigo-100 rounded-2xl pl-16 pr-6 py-5 text-2xl md:text-3xl text-indigo-900 font-extrabold placeholder-indigo-200 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all calc-input shadow-inner input-pop"/>
                             </div>
                         </div>
 
                         <!-- Toggles -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
                             <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
-                                <span class="text-sm font-bold text-slate-700">Monthly Basis</span>
+                                <span class="text-sm font-bold text-slate-700">Enter Monthly Salary</span>
                                 <span class="switch"><input type="checkbox" id="salariedMonthly"><span class="slider"></span></span>
                             </label>
-                            <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition" title="Enable Goal Seek (Calculates Gross from Target Tax)">
-                                <span class="text-sm font-bold text-slate-700">Reverse Target (Goal Seek)</span>
+                            <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition" title="Find out how much salary you need to reach a specific tax amount">
+                                <span class="text-sm font-bold text-slate-700">Find Gross from Tax</span>
                                 <span class="switch"><input type="checkbox" id="salariedReverse"><span class="slider"></span></span>
                             </label>
                             <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
@@ -238,113 +378,113 @@
                         </div>
 
                         <!-- Fixed Overrides (Optional Override) -->
-                        <div id="salariedFixedInputs" class="hidden mb-8 p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100 transition-all duration-300">
+                        <div id="salariedFixedInputs" class="hidden mb-8 p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100 transition-all duration-200">
                             <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wider mb-4 flex items-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                                Optional Fixed Allowances Override
+                                Optional Extra Allowances
                             </h4>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-600 mb-2 uppercase">Fixed Medical (Rs)</label>
-                                    <input type="number" id="fixedMedical" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-semibold focus:ring-2 focus:ring-indigo-500 transition-all calc-input" placeholder="Leave empty for Auto 10%"/>
+                                    <input type="number" id="fixedMedical" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-semibold focus:ring-2 focus:ring-indigo-500 transition-all calc-input input-pop" placeholder="Leave empty for Auto 10%"/>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase">Auto / Conveyance Exemption (Rs)</label>
-                                    <input type="number" id="otherExempt" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-semibold focus:ring-2 focus:ring-indigo-500 transition-all calc-input" placeholder="e.g. Conveyance, TA/DA"/>
+                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase">Other Tax-Free Allowances (Rs)</label>
+                                    <input type="number" id="otherExempt" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 font-semibold focus:ring-2 focus:ring-indigo-500 transition-all calc-input input-pop" placeholder="e.g. Travel, TA/DA"/>
                                 </div>
                             </div>
                         </div>
 
-                        <button onclick="calculateSalariedTax()" class="action-button w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-indigo-600/30">Run Salaried Report </button>
+                        <button onclick="calculateSalariedTax()" class="hover-lift w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-indigo-600/30">Calculate Salary Tax</button>
                     </div>
 
                     <!-- Non-Salaried Section -->
                     <div id="non-salariedCalculator" class="calculator-section hidden opacity-0">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="h-8 w-1.5 bg-blue-600 rounded-full"></div>
-                            <h2 class="text-xl font-extrabold text-slate-900">Individual / AOP Business </h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">Individual / Business Calculator</h2>
                         </div>
                         <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-100 flex flex-wrap gap-8 shadow-sm">
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="nonSalariedMode" value="forward" checked onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Compute Tax From Income
+                                <input type="radio" name="nonSalariedMode" value="forward" checked onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Calculate Tax from Income
                             </label>
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="nonSalariedMode" value="reverse" onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Compute Income From Tax
+                                <input type="radio" name="nonSalariedMode" value="reverse" onchange="toggleNonSalariedMode()" class="w-5 h-5 text-blue-600 accent-blue-600"> Calculate Income from Tax
                             </label>
                         </div>
                         <div id="nonSalariedIncomeInputWrapper" class="mb-8">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Net Taxable Revenue (PKR)</label>
-                            <input type="number" id="nonSalariedIncome" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all calc-input" placeholder="Enter annual net receipts"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Yearly Income (PKR)</label>
+                            <input type="number" id="nonSalariedIncome" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all calc-input input-pop" placeholder="Enter total yearly income"/>
                         </div>
                         <div id="nonSalariedTaxInputWrapper" class="mb-8 hidden">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Target Tax Assessment Baseline (PKR)</label>
-                            <input type="number" id="nonSalariedKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all calc-input" placeholder="Enter computed tax baseline"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Target Tax Amount (PKR)</label>
+                            <input type="number" id="nonSalariedKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all calc-input input-pop" placeholder="Enter target tax amount"/>
                         </div>
-                        <button onclick="calculateNonSalariedTax()" class="action-button w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-blue-600/30">Run Business Report </button>
+                        <button onclick="calculateNonSalariedTax()" class="hover-lift w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg shadow-blue-600/30">Calculate Business Tax</button>
                     </div>
 
                     <!-- Rent Section -->
                     <div id="rentCalculator" class="calculator-section hidden opacity-0">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="h-8 w-1.5 bg-amber-500 rounded-full"></div>
-                            <h2 class="text-xl font-extrabold text-slate-900">Property / Rent Revenue Ledger</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">Rental Income Calculator</h2>
                         </div>
                         <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-100 flex flex-wrap gap-8 shadow-sm">
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="rentMode" value="forward" checked onchange="toggleRentMode()" class="w-5 h-5 text-amber-500 accent-amber-500"> Compute Rental Tax
+                                <input type="radio" name="rentMode" value="forward" checked onchange="toggleRentMode()" class="w-5 h-5 text-amber-500 accent-amber-500"> Calculate Rental Tax
                             </label>
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="rentMode" value="reverse" onchange="toggleRentMode()" class="w-5 h-5 text-amber-500 accent-amber-500"> Gross Rent From Tax
+                                <input type="radio" name="rentMode" value="reverse" onchange="toggleRentMode()" class="w-5 h-5 text-amber-500 accent-amber-500"> Find Rent from Tax Paid
                             </label>
                         </div>
                         <div id="rentIncomeInputWrapper" class="mb-6">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Annual Rental  (PKR)</label>
-                            <input type="number" id="rentIncome" placeholder="Enter total annual rent income" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Yearly Rent Received (PKR)</label>
+                            <input type="number" id="rentIncome" placeholder="Enter total yearly rent" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
                         </div>
                         <div id="rentTaxInputWrapper" class="mb-6 hidden">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Known Rental Tax Paid (PKR)</label>
-                            <input type="number" id="rentKnownTax" placeholder="Enter paid tax value" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Rental Tax Paid (PKR)</label>
+                            <input type="number" id="rentKnownTax" placeholder="Enter paid tax value" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
                         </div>
                         <div class="mb-8 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
                             <label class="flex items-center justify-between sm:justify-start gap-4 cursor-pointer">
-                                <span class="text-sm font-bold text-slate-700">Non-ATL Penalization (Apply Double Rate Standard)</span>
+                                <span class="text-sm font-bold text-slate-700">Not in Active Taxpayers List (Double Rate)</span>
                                 <span class="switch"><input type="checkbox" id="rentNotInATL"><span class="slider"></span></span>
                             </label>
                         </div>
-                        <button onclick="calculateRentTax()" class="action-button w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-amber-500/30">Run Rental Report </button>
+                        <button onclick="calculateRentTax()" class="hover-lift w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-amber-500/30">Calculate Rental Tax</button>
                     </div>
 
                     <!-- Agricultural Section -->
                     <div id="agriculturalCalculator" class="calculator-section hidden opacity-0">
                         <div class="flex items-center gap-3 mb-6">
                             <div class="h-8 w-1.5 bg-emerald-600 rounded-full"></div>
-                            <h2 class="text-xl font-extrabold text-slate-900">Agricultural Output Matrix</h2>
+                            <h2 class="text-xl font-extrabold text-slate-900">Agricultural Income Calculator</h2>
                         </div>
                         <div class="mb-6 bg-white p-5 rounded-2xl border border-slate-100 flex flex-wrap gap-8 shadow-sm">
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="agriculturalMode" value="forward" checked onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Compute Income From Tax
+                                <input type="radio" name="agriculturalMode" value="forward" checked onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Calculate Tax from Income
                             </label>
                             <label class="flex items-center gap-3 text-sm font-bold text-slate-700 cursor-pointer">
-                                <input type="radio" name="agriculturalMode" value="reverse" onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Compute Tax From Income
+                                <input type="radio" name="agriculturalMode" value="reverse" onchange="toggleAgriculturalMode()" class="w-5 h-5 text-emerald-600 accent-emerald-600"> Find Income from Tax Paid
                             </label>
                         </div>
                         <div id="agriculturalIncomeInputWrapper" class="mb-8">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Agricultural Income (PKR)</label>
-                            <input type="number" placeholder="Enter annual land profits" id="agriculturalIncome" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Yearly Agricultural Income (PKR)</label>
+                            <input type="number" placeholder="Enter annual land profits" id="agriculturalIncome" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input input-pop"/>
                         </div>
                         <div id="agriculturalTaxInputWrapper" class="mb-8 hidden">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Paid Provincial Agricultural Tax (PKR)</label>
-                            <input type="number" placeholder="Enter settled tax liability" id="agriculturalKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input"/>
+                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Paid Agricultural Tax (PKR)</label>
+                            <input type="number" placeholder="Enter settled tax liability" id="agriculturalKnownTax" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all calc-input input-pop"/>
                         </div>
-                        <button onclick="calculateAgriculturalTax()" class="action-button w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-emerald-600/30">Run Agricultural Report </button>
+                        <button onclick="calculateAgriculturalTax()" class="hover-lift w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-emerald-600/30">Calculate Agricultural Tax</button>
                     </div>
                 </div>
 
                 <!-- Snapshot Summary -->
-                <div id="calculationSummary" class="hidden transition-all duration-500 ease-in-out transform scale-95 opacity-0">
+                <div id="calculationSummary" class="hidden transition-all duration-300 transform scale-95 opacity-0" style="transition-timing-function: var(--ease-spring);">
                     <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg space-y-8">
                         <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-widest border-b border-slate-100 pb-4 flex justify-between items-center">
-                            <span>Assessment Overview Snap-ledger</span>
+                            <span>Quick Summary</span>
                             <span class="flex h-3 w-3 relative">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
@@ -352,25 +492,25 @@
                         </h3>
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden group hover:scale-[1.02] transition-transform">
-                                <div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden group hover:scale-[1.03] hover:-translate-y-1 transition-transform duration-200" style="transition-timing-function: var(--ease-spring);">
+                                <div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5 group-hover:opacity-10 group-hover:rotate-6 transition-all duration-300">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-40 h-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 </div>
-                                <span class="font-bold text-slate-400 block mb-2 text-xs uppercase tracking-widest">NET TAXABLE REVENUE</span>
+                                <span class="font-bold text-slate-400 block mb-2 text-xs uppercase tracking-widest">Net Taxable Income</span>
                                 <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter">PKR <span id="summaryTaxableAmount">0</span></p>
                             </div>
 
-                            <div class="bg-gradient-to-br from-indigo-700 to-blue-900 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden group hover:scale-[1.02] transition-transform">
-                                <div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <div class="bg-gradient-to-br from-indigo-600 to-blue-800 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden group hover:scale-[1.03] hover:-translate-y-1 transition-transform duration-200" style="transition-timing-function: var(--ease-spring);">
+                                <div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-5 group-hover:opacity-10 group-hover:rotate-6 transition-all duration-300">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-40 h-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
                                 </div>
-                                <span class="font-bold text-indigo-200 block mb-2 text-xs uppercase tracking-widest">CHARGEABLE TAX LIABILITY</span>
+                                <span class="font-bold text-indigo-200 block mb-2 text-xs uppercase tracking-widest">Total Tax to Pay</span>
                                 <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter text-yellow-300">PKR <span id="summaryTotalTax">0</span></p>
                             </div>
                         </div>
 
                         <div class="text-center pt-4">
-                            <button id="showDetailsBtn" onclick="showDetailedView()" class="action-button w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-4 px-10 rounded-2xl shadow-xl shadow-slate-900/20 text-sm tracking-wide uppercase">Generate Full Comprehensive Assessment Report</button>
+                            <button id="showDetailsBtn" onclick="showDetailedView()" class="hover-lift ripple-btn w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-4 px-10 rounded-2xl shadow-xl shadow-slate-900/20 text-sm tracking-wide uppercase">View Full Detailed Report</button>
                         </div>
                     </div>
                 </div>
@@ -378,34 +518,32 @@
                 <!-- Printable Report Output -->
                 <div id="unifiedResultsDashboard" class="hidden opacity-0">
                     <div class="flex flex-col sm:flex-row gap-4 p-6 bg-slate-50 border-b border-slate-100 no-print">
-                        <button onclick="printUnifiedResults()" class="action-button flex-1 bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center text-sm shadow-md">
+                        <button onclick="printUnifiedResults()" class="hover-lift flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center text-sm shadow-md">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             Print Document
                         </button>
-                        <button onclick="generatePDF()" class="action-button flex-1 bg-red-600 hover:bg-red-700 text-white justify-center font-bold text-sm rounded-xl py-3.5 flex items-center shadow-md">
+                        <button onclick="generatePDF()" class="hover-lift flex-1 bg-red-500 hover:bg-red-600 text-white justify-center font-bold text-sm rounded-xl py-3.5 flex items-center shadow-md">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5 mr-2"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            Export PDF Report
+                            Export PDF
                         </button>
                     </div>
                     
                     <div id="printableDashboard" class="bg-white">
-                        <!-- Header updated for smaller footprint and rounded logo -->
                         <div class="print-header">
-                            <!-- FIXED PRINT LOGO: Rounded corners but full width (object-contain) -->
                             <img src="https://i.postimg.cc/HkcqbzTg/Whats-App-Image-2026-01-21-at-9-52-49-AM.jpg" alt="TMRAC Logo" class="mx-auto h-12 w-auto rounded-xl object-contain mb-1 bg-white px-2" crossorigin="anonymous">
                             <h2>TAX CALCULATION REPORT</h2>
-                            <p class="mt-0 text-slate-500 text-[10px] font-mono tracking-wider">System Audit Log Timestamp: <span id="generatedDate"></span></p>
+                            <p class="mt-0 text-slate-500 text-[10px] font-mono tracking-wider">Report Generated On: <span id="generatedDate"></span></p>
                         </div>
                         
                         <div id="printAccountParams" class="print-section">
                             <h3>
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                                Account Parameters
+                                Your Details
                             </h3>
                             <div class="print-grid text-sm">
-                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Entity Title</strong> <span id="outTaxpayerName" class="font-bold text-slate-900 text-sm"></span></p>
-                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">National ID / NTN Link</strong> <span id="outTaxpayerCnic" class="font-mono font-bold text-slate-900 text-sm"></span></p>
-                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Assessed Category</strong> <span id="outCalculatorType" class="font-bold text-indigo-700 text-sm"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Name</strong> <span id="outTaxpayerName" class="font-bold text-slate-900 text-sm"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">CNIC / NTN</strong> <span id="outTaxpayerCnic" class="font-mono font-bold text-slate-900 text-sm"></span></p>
+                                <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Calculation Type</strong> <span id="outCalculatorType" class="font-bold text-indigo-700 text-sm"></span></p>
                             </div>
                         </div>
 
@@ -416,28 +554,28 @@
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
-                                        Assessment Computation Summary
+                                        Tax Summary
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Taxable Revenues</strong> PKR <span id="nsOutIncome" class="font-mono font-bold text-sm"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Assessed Tax</strong> <span class="font-mono font-black text-lg text-indigo-800" id="nsTotalTax"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Normal Block Tax</strong> PKR <span id="nsNormalTax" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Sec 4AB Surcharge (10%)</strong> PKR <span id="nsSurcharge" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Sec 4C Super Tax (10%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Taxable Income</strong> PKR <span id="nsOutIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Tax to Pay</strong> <span class="font-mono font-black text-lg text-indigo-800" id="nsTotalTax"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Normal Tax Amount</strong> PKR <span id="nsNormalTax" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Extra Surcharge (10%)</strong> PKR <span id="nsSurcharge" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Super Tax (10%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        Applied Step Progressive Slabs
+                                        Tax Brackets Used
                                     </h3>
                                     <table class="slab-table">
                                         <thead>
                                             <tr>
-                                                <th>Assessment Bracket Thresholds (PKR)</th>
-                                                <th>Base Rate</th>
-                                                <th class="text-right">Bracket Weight</th>
-                                                <th class="text-right">Running Total Tax</th>
+                                                <th>Income Range (PKR)</th>
+                                                <th>Tax Rate</th>
+                                                <th class="text-right">Tax in this Bracket</th>
+                                                <th class="text-right">Total Running Tax</th>
                                             </tr>
                                         </thead>
                                         <tbody id="nsSlabTableBody"></tbody>
@@ -450,41 +588,41 @@
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                        Salaried Remuneration Components
+                                        Salary Breakdown
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Annualized Gross</strong> PKR <span id="sDashIncomeAnnual" class="font-mono font-bold text-sm"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Structural Gross</strong> PKR <span id="sDashIncomeMonthly" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Medical Exempt Margin</strong> PKR <span id="sDashMedical" class="font-mono font-semibold"></span></p>
-                                        <p id="sDashOtherExemptWrapper" class="hidden"><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Auto/Other Exemptions</strong> PKR <span id="sDashOtherExempt" class="font-mono font-semibold text-emerald-700"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Statutory Tax Base</strong> PKR <span id="sDashTaxable" class="font-mono font-black text-indigo-800 text-base"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Yearly Salary</strong> PKR <span id="sDashIncomeAnnual" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Salary</strong> PKR <span id="sDashIncomeMonthly" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Tax-Free Medical Allowance</strong> PKR <span id="sDashMedical" class="font-mono font-semibold"></span></p>
+                                        <p id="sDashOtherExemptWrapper" class="hidden"><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Other Tax-Free Allowances</strong> PKR <span id="sDashOtherExempt" class="font-mono font-semibold text-emerald-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Taxable Income</strong> PKR <span id="sDashTaxable" class="font-mono font-black text-indigo-800 text-base"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        Slab Progressive Breakdown
+                                        Tax Brackets Breakdown
                                     </h3>
                                     <table class="slab-table">
                                         <thead>
                                             <tr>
-                                                <th>Id</th>
-                                                <th>Salary Slabs Range Boundaries (PKR)</th>
-                                                <th>Marginal %</th>
-                                                <th class="text-right">Slab Content Net</th>
-                                                <th class="text-right">Tax Apportioned</th>
+                                                <th>#</th>
+                                                <th>Income Range (PKR)</th>
+                                                <th>Tax Rate</th>
+                                                <th class="text-right">Income in this Bracket</th>
+                                                <th class="text-right">Tax Applied</th>
                                             </tr>
                                         </thead>
                                         <tbody id="sDashSlabs"></tbody>
                                         <tfoot>
                                             <tr>
                                                 <td colspan="3"></td>
-                                                <td class="font-extrabold text-slate-600 uppercase text-[10px] tracking-wider">Gross Yearly Liability:</td>
+                                                <td class="font-extrabold text-slate-600 uppercase text-[10px] tracking-wider">Total Yearly Tax:</td>
                                                 <td class="font-black text-right text-indigo-800 font-mono text-base" id="sDashTax"></td>
                                             </tr>
                                             <tr>
                                                 <td colspan="3"></td>
-                                                <td class="font-bold text-slate-500 uppercase text-[10px] tracking-wider border-none">Apportioned Monthly Tax:</td>
+                                                <td class="font-bold text-slate-500 uppercase text-[10px] tracking-wider border-none">Total Monthly Tax:</td>
                                                 <td class="font-bold text-right text-slate-700 font-mono text-sm border-none" id="sDashMonthlyTax"></td>
                                             </tr>
                                         </tfoot>
@@ -492,8 +630,8 @@
                                 </div>
                                 <div class="print-section bg-slate-50/80 border-slate-200">
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Annual Retention</strong> PKR <span id="sDashNetAnnual" class="font-mono font-black text-slate-900 text-base"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Net Monthly Take-Home</strong> <span class="font-mono font-black text-emerald-700 text-lg block mt-1">PKR <span id="sDashNetMonthly"></span></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Yearly Take-Home Salary</strong> PKR <span id="sDashNetAnnual" class="font-mono font-black text-slate-900 text-base"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Take-Home Salary</strong> <span class="font-mono font-black text-emerald-700 text-lg block mt-1">PKR <span id="sDashNetMonthly"></span></span></p>
                                     </div>
                                 </div>
                             </div>
@@ -503,25 +641,25 @@
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1ih3m10-11l2 2m-2-2v10a1 11h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                                        Property Rent Assessment Dossier
+                                        Rental Tax Details
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Declared Rent Valuation</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-sm"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Gross Assessed Rental Tax</strong> <span id="rSummaryTax" class="font-mono font-black text-lg text-amber-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Rent Received</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Rental Tax to Pay</strong> <span id="rSummaryTax" class="font-mono font-black text-lg text-amber-700"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        Assessment Breakdown
+                                        Tax Breakdown
                                     </h3>
                                     <table class="slab-table">
                                         <thead>
                                             <tr>
-                                                <th>Property Slab Brackets (PKR)</th>
-                                                <th class="text-right">Taxable Quantization</th>
-                                                <th class="text-right">Applied Rate %</th>
-                                                <th class="text-right">Computed Segment Liability</th>
+                                                <th>Rent Amount Bracket (PKR)</th>
+                                                <th class="text-right">Taxable Amount</th>
+                                                <th class="text-right">Tax Rate %</th>
+                                                <th class="text-right">Calculated Tax</th>
                                             </tr>
                                         </thead>
                                         <tbody id="rDashSlabs"></tbody>
@@ -534,25 +672,25 @@
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                                        Punjab Agricultural Calculation Report
+                                        Agricultural Tax Details
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Produce Revenues</strong> PKR <span id="agriSummaryIncome" class="font-mono font-bold text-sm"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Apportioned Land Tax Obligation</strong> <span id="agriSummaryTax" class="font-mono font-black text-lg text-emerald-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Farming Income</strong> PKR <span id="agriSummaryIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Agricultural Tax to Pay</strong> <span id="agriSummaryTax" class="font-mono font-black text-lg text-emerald-700"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
                                     <h3>
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                                        Apportionment Calculation Slabs
+                                        Tax Breakdown
                                     </h3>
                                     <table class="slab-table">
                                         <thead>
                                             <tr>
-                                                <th>Provincial Land Yield Boundaries (PKR)</th>
-                                                <th class="text-right">Net Yield in Segment</th>
-                                                <th class="text-right">Slab Rates %</th>
-                                                <th class="text-right">Tax Weight</th>
+                                                <th>Income Brackets (PKR)</th>
+                                                <th class="text-right">Income in this Bracket</th>
+                                                <th class="text-right">Tax Rate %</th>
+                                                <th class="text-right">Calculated Tax</th>
                                             </tr>
                                         </thead>
                                         <tbody id="agriDashSlabs"></tbody>
@@ -562,7 +700,7 @@
                         </div>
                         
                         <div class="px-6 py-4 text-center text-slate-400 text-[10px] font-semibold tracking-widest uppercase">
-                            <p>This document constitutes an automated audit transcript generated under corporate evaluation modules for tax year 2027.</p>
+                            <p>This is an automated summary document created for the tax year 2027.</p>
                         </div>
                     </div>
                 </div>
@@ -595,7 +733,7 @@
                         wrapper.style.display = 'none'; 
                         document.getElementById('taxpayerName').value = '';
                         document.getElementById('taxpayerCnic').value = '';
-                    }, 300);
+                    }, 200);
                 }
             }
 
@@ -605,11 +743,11 @@
                 const inputField = document.getElementById("salariedIncome");
                 
                 if (this.checked) {
-                    inputLabel.innerText = "Target Tax Amount Input (PKR)";
-                    inputField.placeholder = "Enter calculated tax amount...";
+                    inputLabel.innerText = "Target Tax Amount (PKR)";
+                    inputField.placeholder = "Enter target tax amount...";
                 } else {
-                    inputLabel.innerText = "Salary Amount (PKR)";
-                    inputField.placeholder = "0.00";
+                    inputLabel.innerText = "Your Salary Amount";
+                    inputField.placeholder = "0";
                 }
             });
 
@@ -637,6 +775,60 @@
                 });
             });
 
+            // Ripple micro-interaction for buttons
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('.ripple-btn, .hover-lift');
+                if (!btn) return;
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const span = document.createElement('span');
+                span.className = 'ripple-span';
+                span.style.width = span.style.height = size + 'px';
+                span.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                span.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                const prevPosition = getComputedStyle(btn).position;
+                if (prevPosition === 'static') btn.style.position = 'relative';
+                btn.style.overflow = btn.style.overflow || 'hidden';
+                btn.appendChild(span);
+                setTimeout(() => span.remove(), 420);
+            });
+
+            // Slides the dark pill behind the active calculator tab
+            function movePillIndicator(calculatorType) {
+                const pill = document.getElementById('tabPillIndicator');
+                const activeBtn = document.querySelector(`.calc-tab-btn[data-calculator="${calculatorType}"]`);
+                if (!pill || !activeBtn) return;
+                const container = activeBtn.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = activeBtn.getBoundingClientRect();
+                pill.style.width = btnRect.width + 'px';
+                pill.style.transform = `translateX(${btnRect.left - containerRect.left - 8}px)`;
+            }
+            window.addEventListener('resize', () => movePillIndicator(currentCalculator));
+
+            // Smooth animated count-up for headline numbers
+            function animateCount(el, endValue) {
+                if (!el) return;
+                const startValue = parseFloat((el.innerText || '0').replace(/,/g, '')) || 0;
+                const end = Math.round(endValue);
+                if (startValue === end) return;
+                const duration = 380;
+                const startTime = performance.now();
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 2);
+                    const current = Math.round(startValue + (end - startValue) * eased);
+                    el.innerText = current.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                    if (progress < 1) requestAnimationFrame(tick);
+                    else {
+                        el.classList.remove('count-bounce');
+                        void el.offsetWidth;
+                        el.classList.add('count-bounce');
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+
             document.querySelectorAll('.calc-input').forEach(input => {
                 input.addEventListener('keydown', function(event) {
                     if (event.key === 'Enter') {
@@ -663,19 +855,17 @@
                         section.classList.remove('opacity-0');
                     } else {
                         section.classList.add('opacity-0');
-                        setTimeout(() => section.classList.add('hidden'), 250);
+                        setTimeout(() => section.classList.add('hidden'), 150);
                     }
                 });
 
                 document.querySelectorAll('.calc-tab-btn').forEach(btn => {
                     const isActive = btn.dataset.calculator === calculatorType;
-                    btn.classList.toggle('bg-slate-800', isActive);
                     btn.classList.toggle('text-white', isActive);
-                    btn.classList.toggle('shadow-md', isActive);
-                    btn.classList.toggle('bg-transparent', !isActive);
                     btn.classList.toggle('text-slate-600', !isActive);
-                    btn.classList.toggle('hover:bg-slate-200', !isActive);
+                    btn.classList.toggle('hover:text-slate-900', !isActive);
                 });
+                movePillIndicator(calculatorType);
 
                 hideDetailedView(true);
                 document.getElementById('calculationSummary').classList.add('hidden', 'scale-95', 'opacity-0');
@@ -687,7 +877,7 @@
                 dashboard.classList.remove('hidden');
                 setTimeout(() => { dashboard.classList.remove('opacity-0'); }, 10);
 
-                btn.textContent = 'Minimize Assessment Dossier';
+                btn.textContent = 'Hide Detailed Report';
                 btn.onclick = hideDetailedView;
                 btn.classList.remove('bg-slate-900', 'hover:bg-slate-800', 'shadow-slate-900/20');
                 btn.classList.add('bg-slate-200', 'text-slate-800', 'hover:bg-slate-300', 'shadow-none');
@@ -700,7 +890,7 @@
 
                 function finishHiding() {
                     dashboard.classList.add('hidden');
-                    btn.textContent = 'Generate Full Comprehensive Assessment Report';
+                    btn.textContent = 'View Full Detailed Report';
                     btn.onclick = showDetailedView;
                     btn.classList.remove('bg-slate-200', 'text-slate-800', 'hover:bg-slate-300', 'shadow-none');
                     btn.classList.add('bg-slate-900', 'hover:bg-slate-800', 'text-white', 'shadow-slate-900/20');
@@ -755,7 +945,7 @@
                     if (income > slab.base) {
                         let taxableInThisSlab = Math.min(income, slab.limit) - slab.base;
                         slabDetails.push({
-                            range: `${formatNumberWithCommas(slab.base)} - ${slab.limit === Infinity ? "∞" : formatNumberWithCommas(slab.limit)}`,
+                            range: `${formatNumberWithCommas(slab.base)} - ${slab.limit === Infinity ? "Above" : formatNumberWithCommas(slab.limit)}`,
                             rate: (slab.rate * 100).toFixed(0) + '%',
                             taxOnThisBracket: taxableInThisSlab * slab.rate,
                             cumulativeTax: tax
@@ -817,8 +1007,6 @@
                 let targetGross = parsedValue;
                 
                 if (isReverse) {
-                    // In Reverse mode, the user's input is the TAX AMOUNT. 
-                    // We calculate what Gross Salary generated that tax amount.
                     targetGross = reverseCalcSalariedAmount(parsedValue, applyMedicalExempt, fixedMedical, otherExempt);
                 }
 
@@ -854,7 +1042,7 @@
                         let computedSlabTax = amountInSlab * slab.rate;
                         slabDetails.push({
                             index: index + 1,
-                            range: `${formatNumberWithCommas(slab.base + 1)} - ${slab.limit === Infinity ? "onwards" : formatNumberWithCommas(slab.limit)}`,
+                            range: `${formatNumberWithCommas(slab.base + 1)} - ${slab.limit === Infinity ? "Above" : formatNumberWithCommas(slab.limit)}`,
                             rate: `${(slab.rate * 100).toFixed(0)}%`,
                             amount: amountInSlab,
                             tax: computedSlabTax
@@ -880,10 +1068,10 @@
             function reverseCalcSalariedAmount(targetTax, applyMedicalExempt, fixedMedical, otherExempt) {
                 if (targetTax <= 0) return 0;
                 
-                let low = 0, high = 1e11, mid = 0; // FIXED: Increased the mathematical upper bounds to cover all tax ranges securely
+                let low = 0, high = 1e11, mid = 0; 
                 
                 for (let i = 0; i < 100; i++) {
-                    mid = (low + high) / 2; // mid = Our guess for the Gross Salary
+                    mid = (low + high) / 2; 
                     
                     let medExempt = 0;
                     if (applyMedicalExempt) {
@@ -898,18 +1086,17 @@
                         if (taxBase > slab.base) applicableSlab = slab;
                     }
                     
-                    // We check if this Gross Salary generates the exact Tax the user typed in
                     let calculatedTax = applicableSlab.fixed + ((taxBase - applicableSlab.base) * applicableSlab.rate);
 
-                    if (Math.abs(calculatedTax - targetTax) < 0.01) return mid; // Perfect match found!
+                    if (Math.abs(calculatedTax - targetTax) < 0.01) return mid; 
                     
                     if (calculatedTax < targetTax) {
-                        low = mid; // Tax is too low, we need a higher gross salary
+                        low = mid; 
                     } else {
-                        high = mid; // Tax is too high, we need a lower gross salary
+                        high = mid; 
                     }
                 }
-                return mid; // Returns the exact Gross Salary
+                return mid; 
             }
 
             // Rent Logic
@@ -1069,7 +1256,6 @@
                     document.getElementById("sDashIncomeMonthly").textContent = formatInt(report.monthlyIncome);
                     document.getElementById("sDashMedical").textContent = formatInt(report.medical);
                     
-                    // Show or hide optional Exemption rendering
                     if (report.otherExempt > 0) {
                         document.getElementById("sDashOtherExemptWrapper").classList.remove("hidden");
                         document.getElementById("sDashOtherExempt").textContent = formatInt(report.otherExempt);
@@ -1103,9 +1289,20 @@
 
                 const summaryPanel = document.getElementById('calculationSummary');
                 if (taxableAmount > 0 || totalTax > 0) {
-                    document.getElementById('summaryTaxableAmount').innerText = formatInt(taxableAmount);
-                    document.getElementById('summaryTotalTax').innerText = formatInt(totalTax);
-                    summaryPanel.classList.remove('hidden', 'scale-95', 'opacity-0');
+                    const wasHidden = summaryPanel.classList.contains('hidden');
+                    animateCount(document.getElementById('summaryTaxableAmount'), taxableAmount);
+                    animateCount(document.getElementById('summaryTotalTax'), totalTax);
+                    if (wasHidden) {
+                        document.getElementById('summaryTaxableAmount').innerText = '0';
+                        document.getElementById('summaryTotalTax').innerText = '0';
+                        summaryPanel.classList.remove('hidden');
+                        void summaryPanel.offsetWidth;
+                        requestAnimationFrame(() => {
+                            animateCount(document.getElementById('summaryTaxableAmount'), taxableAmount);
+                            animateCount(document.getElementById('summaryTotalTax'), totalTax);
+                        });
+                    }
+                    summaryPanel.classList.remove('scale-95', 'opacity-0');
                     summaryPanel.classList.add('scale-100', 'opacity-100');
                     summaryPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
@@ -1122,7 +1319,7 @@
                 const element = document.getElementById('printableDashboard');
                 const loadingText = document.createElement('div');
                 loadingText.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-900/90 text-white text-sm py-4 px-8 rounded-2xl z-50 font-bold shadow-2xl flex items-center gap-3';
-                loadingText.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Assembling Report PDF...';
+                loadingText.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Creating PDF...';
                 document.body.appendChild(loadingText);
 
                 html2canvas(element, { scale: 2, useCORS: true, allowTaint: true, logging: false }).then(canvas => {
@@ -1142,11 +1339,11 @@
                         heightLeft -= pageHeight;
                     }
                     document.body.removeChild(loadingText);
-                    doc.save('TMRAC_Assessment_Dossier_2027.pdf');
+                    doc.save('TMRAC_Tax_Calculation_2027.pdf');
                 }).catch(err => {
                     console.error(err);
                     document.body.removeChild(loadingText);
-                    alert('PDF compilation variance intercepted. Make sure images are fully loaded.');
+                    alert('Error creating PDF. Please make sure images are fully loaded.');
                 });
             }
 
@@ -1160,8 +1357,11 @@
 
             document.addEventListener('DOMContentLoaded', () => {
                 switchCalculator('salaried');
-                toggleMedicalInput(); // Will default to hidden now since the checkbox is off
+                toggleMedicalInput(); 
                 toggleTaxpayerFields();
+                // Re-run once fonts/layout settle so the pill lands in the right spot
+                requestAnimationFrame(() => movePillIndicator('salaried'));
+                setTimeout(() => movePillIndicator('salaried'), 150);
             });
         </script>
     </body>
