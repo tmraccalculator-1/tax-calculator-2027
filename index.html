@@ -437,20 +437,28 @@
                                 <input type="radio" name="rentMode" value="reverse" onchange="toggleRentMode()" class="w-5 h-5 text-amber-500 accent-amber-500"> Find Rent from Tax Paid
                             </label>
                         </div>
-                        <div id="rentIncomeInputWrapper" class="mb-6">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Total Yearly Rent Received (PKR)</label>
-                            <input type="number" id="rentIncome" placeholder="Enter total yearly rent" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
-                        </div>
-                        <div id="rentTaxInputWrapper" class="mb-6 hidden">
-                            <label class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Rental Tax Paid (PKR)</label>
-                            <input type="number" id="rentKnownTax" placeholder="Enter paid tax value" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
-                        </div>
-                        <div class="mb-8 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-                            <label class="flex items-center justify-between sm:justify-start gap-4 cursor-pointer">
-                                <span class="text-sm font-bold text-slate-700">Not in Active Taxpayers List (Double Rate)</span>
+
+                        <!-- NEW: Monthly Toggle & ATL Switch -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6 bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
+                                <span class="text-sm font-bold text-slate-700">Enter Monthly Amounts</span>
+                                <span class="switch"><input type="checkbox" id="rentMonthly" onchange="updateRentLabels()"><span class="slider"></span></span>
+                            </label>
+                            <label class="flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition">
+                                <span class="text-sm font-bold text-slate-700">Not in ATL (Double Rate)</span>
                                 <span class="switch"><input type="checkbox" id="rentNotInATL"><span class="slider"></span></span>
                             </label>
                         </div>
+
+                        <div id="rentIncomeInputWrapper" class="mb-6">
+                            <label id="rentIncomeLabel" class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 text-amber-700 transition-all duration-200">Total Yearly Rent Received (PKR)</label>
+                            <input type="number" id="rentIncome" placeholder="Enter rent amount" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
+                        </div>
+                        <div id="rentTaxInputWrapper" class="mb-6 hidden">
+                            <label id="rentTaxLabel" class="block text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 text-amber-700 transition-all duration-200">Rental Tax Paid (PKR)</label>
+                            <input type="number" id="rentKnownTax" placeholder="Enter paid tax value" class="w-full bg-white border-2 border-slate-200 rounded-2xl px-5 py-4 text-xl text-slate-900 font-bold focus:outline-none focus:ring-4 focus:ring-amber-500/20 focus:border-amber-500 transition-all calc-input input-pop"/>
+                        </div>
+                        
                         <button onclick="calculateRentTax()" class="hover-lift w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-extrabold text-lg shadow-lg shadow-amber-500/30">Calculate Rental Tax</button>
                     </div>
 
@@ -640,12 +648,14 @@
                             <div id="rentResultsSummary" class="hidden">
                                 <div class="print-section">
                                     <h3>
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1ih3m10-11l2 2m-2-2v10a1 11h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                                         Rental Tax Details
                                     </h3>
                                     <div class="print-grid text-sm">
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Rent Received</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-sm"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Rental Tax to Pay</strong> <span id="rSummaryTax" class="font-mono font-black text-lg text-amber-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Yearly Rent</strong> PKR <span id="rSummaryIncome" class="font-mono font-bold text-sm"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Rent</strong> PKR <span id="rSummaryMonthlyIncome" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Yearly Tax</strong> <span id="rSummaryTax" class="font-mono font-black text-lg text-amber-700"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Monthly Tax</strong> <span class="font-mono font-bold text-base text-amber-600">PKR <span id="rSummaryMonthlyTax"></span></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -1104,6 +1114,22 @@
                 const e = document.querySelector('input[name="rentMode"]:checked').value;
                 document.getElementById("rentIncomeInputWrapper").classList.toggle("hidden", "reverse" === e);
                 document.getElementById("rentTaxInputWrapper").classList.toggle("hidden", "forward" === e);
+                updateRentLabels();
+            }
+
+            function updateRentLabels() {
+                const isMonthly = document.getElementById("rentMonthly").checked;
+                const mode = document.querySelector('input[name="rentMode"]:checked').value;
+                const incomeLabel = document.getElementById("rentIncomeLabel");
+                const taxLabel = document.getElementById("rentTaxLabel");
+                
+                if (isMonthly) {
+                    if(incomeLabel) incomeLabel.innerText = "Monthly Rent Received (PKR)";
+                    if(taxLabel) taxLabel.innerText = "Monthly Rental Tax Paid (PKR)";
+                } else {
+                    if(incomeLabel) incomeLabel.innerText = "Total Yearly Rent Received (PKR)";
+                    if(taxLabel) taxLabel.innerText = "Rental Tax Paid (PKR)";
+                }
             }
 
             function computeTaxRent(e, t) {
@@ -1140,19 +1166,31 @@
             }
 
             function calculateRentTax() {
-                const e = document.querySelector('input[name="rentMode"]:checked').value;
-                const t = document.getElementById("rentNotInATL").checked;
-                let a = 0;
-                if ("forward" === e) {
-                    a = parseFloat(document.getElementById("rentIncome").value);
-                    if (isNaN(a) || a < 0) return;
+                const mode = document.querySelector('input[name="rentMode"]:checked').value;
+                const notInATL = document.getElementById("rentNotInATL").checked;
+                const isMonthly = document.getElementById("rentMonthly").checked;
+                
+                let annualRent = 0;
+                
+                if ("forward" === mode) {
+                    let inputRent = parseFloat(document.getElementById("rentIncome").value);
+                    if (isNaN(inputRent) || inputRent < 0) return;
+                    annualRent = isMonthly ? inputRent * 12 : inputRent;
                 } else {
-                    a = parseFloat(document.getElementById("rentKnownTax").value);
-                    if (isNaN(a)) return;
-                    a = estimateIncomeFromTaxRent(a, t);
+                    let inputTax = parseFloat(document.getElementById("rentKnownTax").value);
+                    if (isNaN(inputTax) || inputTax < 0) return;
+                    let annualTax = isMonthly ? inputTax * 12 : inputTax;
+                    annualRent = estimateIncomeFromTaxRent(annualTax, notInATL);
                 }
-                const {totalTax: l, breakdown: n} = computeTaxRent(a, t);
-                latestRentReport = { income: a, tax: l, breakdown: n };
+                
+                const {totalTax, breakdown} = computeTaxRent(annualRent, notInATL);
+                latestRentReport = { 
+                    income: annualRent, 
+                    monthlyIncome: annualRent / 12,
+                    tax: totalTax, 
+                    monthlyTax: totalTax / 12,
+                    breakdown: breakdown 
+                };
                 updateUnifiedDashboard("rent");
             }
 
@@ -1274,8 +1312,12 @@
                     const report = latestRentReport;
                     taxableAmount = report.income;
                     totalTax = report.tax;
+                    
                     document.getElementById('rSummaryIncome').textContent = formatInt(report.income);
+                    if(document.getElementById('rSummaryMonthlyIncome')) document.getElementById('rSummaryMonthlyIncome').textContent = formatInt(report.monthlyIncome);
                     document.getElementById('rSummaryTax').textContent = formatInt(report.tax);
+                    if(document.getElementById('rSummaryMonthlyTax')) document.getElementById('rSummaryMonthlyTax').textContent = formatInt(report.monthlyTax);
+                    
                     document.getElementById("rDashSlabs").innerHTML = report.breakdown.map(slab => `<tr><td>${slab.range}</td><td class="text-right">${formatInt(slab.taxable)}</td><td class="text-right">${slab.rate}</td><td class="text-right">${formatInt(slab.tax)}</td></tr>`).join('');
                 } else if (calculatorType === 'agricultural' && latestAgriculturalReport.income !== undefined) {
                     document.getElementById('agriculturalResultsSummary').classList.remove('hidden');
