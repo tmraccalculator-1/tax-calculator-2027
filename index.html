@@ -6,7 +6,7 @@
         <title>TMRAC Tax Calculators - 2027 Dashboard</title>
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
@@ -282,6 +282,33 @@
                 }
                 .no-print { display: none !important; }
             }
+
+            /* ---- v2 UI polish ---- */
+            body.bg-animated-mesh { animation: none; background: linear-gradient(180deg, #f1f5f9 0%, #eef2ff 100%); }
+            .blob { display: none; }
+            .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(15,23,42,0.2); }
+            .input-pop:focus { transform: none; }
+            input[type=number] { -moz-appearance: textfield; }
+            input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+            #calculationSummary, #unifiedResultsDashboard { -webkit-user-select: text; user-select: text; }
+            .fmt-hint { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700; color: #64748b; margin-top: .4rem; min-height: 1.1rem; }
+            .copy-chip { position: absolute; top: 1rem; right: 1rem; z-index: 10; display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .75rem; border-radius: 9999px; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25); cursor: pointer; transition: background .15s ease; }
+            .copy-chip:hover { background: rgba(255,255,255,.28); }
+            .action-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.25rem; border-radius: 1rem; font-size: .8rem; font-weight: 800; border: 1px solid #e2e8f0; background: #fff; color: #334155; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+            .action-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+            .action-btn.primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+            .action-btn.primary:hover { background: #4338ca; }
+            .action-btn.wa { background: #16a34a; border-color: #16a34a; color: #fff; }
+            .action-btn.wa:hover { background: #15803d; }
+            .profile-card { margin-top: 2rem; padding: 1.75rem; border-radius: 1.5rem; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+            .profile-card h3 { color: #fff; font-size: 1.25rem; font-weight: 800; }
+            .profile-card .tag { color: #a5b4fc; font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+            .profile-chip { display: inline-block; padding: .3rem .75rem; margin: .25rem .25rem 0 0; border-radius: 9999px; font-size: .72rem; font-weight: 700; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); }
+            .profile-contact a, .profile-contact span { color: #e2e8f0; font-size: .85rem; font-weight: 600; text-decoration: none; display: block; margin-top: .3rem; }
+            .profile-contact a:hover { color: #fff; text-decoration: underline; }
+            #toast { position: fixed; left: 50%; bottom: 2rem; transform: translate(-50%, 20px); background: #0f172a; color: #fff; padding: .8rem 1.4rem; border-radius: 9999px; font-size: .85rem; font-weight: 700; box-shadow: 0 15px 30px -8px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 100; }
+            #toast.show { opacity: 1; transform: translate(-50%, 0); }
+            #toast.error { background: #dc2626; }
         </style>
     </head>
     <body class="bg-animated-mesh font-sans text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900 relative overflow-x-hidden">
@@ -505,7 +532,8 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-40 h-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 </div>
                                 <span class="font-bold text-slate-400 block mb-2 text-xs uppercase tracking-widest">Net Taxable Income</span>
-                                <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter">PKR <span id="summaryTaxableAmount">0</span></p>
+                                <button type="button" class="copy-chip" onclick="copyFigure('taxable')">Copy</button>
+                                <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter select-text">PKR <span id="summaryTaxableAmount">0</span></p>
                             </div>
 
                             <div class="bg-gradient-to-br from-indigo-600 to-blue-800 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden group hover:scale-[1.03] hover:-translate-y-1 transition-transform duration-200" style="transition-timing-function: var(--ease-spring);">
@@ -513,11 +541,17 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-40 h-40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
                                 </div>
                                 <span class="font-bold text-indigo-200 block mb-2 text-xs uppercase tracking-widest">Total Tax to Pay</span>
-                                <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter text-yellow-300">PKR <span id="summaryTotalTax">0</span></p>
+                                <button type="button" class="copy-chip" onclick="copyFigure('tax')">Copy</button>
+                                <p class="font-mono text-4xl md:text-5xl font-black tracking-tighter text-yellow-300 select-text">PKR <span id="summaryTotalTax">0</span></p>
                             </div>
                         </div>
 
-                        <div class="text-center pt-4">
+                        <div class="flex flex-wrap justify-center gap-3 pt-2">
+                            <button type="button" class="action-btn primary" onclick="copySummary()">Copy Summary</button>
+                            <button type="button" class="action-btn wa" onclick="shareWhatsApp()">Share on WhatsApp</button>
+                            <button type="button" class="action-btn" onclick="resetAll()">Reset</button>
+                        </div>
+                        <div class="text-center pt-2">
                             <button id="showDetailsBtn" onclick="showDetailedView()" class="hover-lift ripple-btn w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-4 px-10 rounded-2xl shadow-xl shadow-slate-900/20 text-sm tracking-wide uppercase">View Full Detailed Report</button>
                         </div>
                     </div>
@@ -526,6 +560,7 @@
                 <!-- Printable Report Output -->
                 <div id="unifiedResultsDashboard" class="hidden opacity-0">
                     <div class="flex flex-col sm:flex-row gap-4 p-6 bg-slate-50 border-b border-slate-100 no-print">
+                        <button onclick="copySummary()" class="hover-lift flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center text-sm shadow-md">Copy Report Text</button>
                         <button onclick="printUnifiedResults()" class="hover-lift flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center text-sm shadow-md">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             Print Document
@@ -711,9 +746,11 @@
                         
                         <div class="px-6 py-4 text-center text-slate-400 text-[10px] font-semibold tracking-widest uppercase">
                             <p>This is an automated summary document created for the tax year 2027.</p>
+                            <p id="preparedBy" class="mt-1 text-slate-500"></p>
                         </div>
                     </div>
                 </div>
+                <footer id="firmProfile" class="profile-card no-print"></footer>
             </div>
         </div>
 
@@ -828,7 +865,7 @@
                     const progress = Math.min((now - startTime) / duration, 1);
                     const eased = 1 - Math.pow(1 - progress, 2);
                     const current = Math.round(startValue + (end - startValue) * eased);
-                    el.innerText = current.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                    el.innerText = current.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
                     if (progress < 1) requestAnimationFrame(tick);
                     else {
                         el.classList.remove('count-bounce');
@@ -922,10 +959,10 @@
                 let income = 0;
                 if (mode === "forward") {
                     income = parseFloat(document.getElementById("nonSalariedIncome").value);
-                    if (isNaN(income)) return;
+                    if (isNaN(income)) { invalidInput(); return; }
                 } else {
                     const knownTax = parseFloat(document.getElementById("nonSalariedKnownTax").value);
-                    if (isNaN(knownTax)) return;
+                    if (isNaN(knownTax)) { invalidInput(); return; }
                     income = estimateIncomeFromTaxNonSalaried(knownTax);
                 }
 
@@ -993,7 +1030,7 @@
 
             function calculateSalariedTax() {
                 const inputVal = parseFloat(document.getElementById("salariedIncome").value);
-                if (isNaN(inputVal) || inputVal < 0) return;
+                if (isNaN(inputVal) || inputVal < 0) { invalidInput(); return; }
 
                 const isMonthly = document.getElementById("salariedMonthly").checked;
                 const isReverse = document.getElementById("salariedReverse").checked;
@@ -1174,11 +1211,11 @@
                 
                 if ("forward" === mode) {
                     let inputRent = parseFloat(document.getElementById("rentIncome").value);
-                    if (isNaN(inputRent) || inputRent < 0) return;
+                    if (isNaN(inputRent) || inputRent < 0) { invalidInput(); return; }
                     annualRent = isMonthly ? inputRent * 12 : inputRent;
                 } else {
                     let inputTax = parseFloat(document.getElementById("rentKnownTax").value);
-                    if (isNaN(inputTax) || inputTax < 0) return;
+                    if (isNaN(inputTax) || inputTax < 0) { invalidInput(); return; }
                     let annualTax = isMonthly ? inputTax * 12 : inputTax;
                     annualRent = estimateIncomeFromTaxRent(annualTax, notInATL);
                 }
@@ -1206,10 +1243,10 @@
                 let t = 0;
                 if ("forward" === e) {
                     t = parseFloat(document.getElementById("agriculturalIncome").value);
-                    if (isNaN(t)) return;
+                    if (isNaN(t)) { invalidInput(); return; }
                 } else {
                     t = parseFloat(document.getElementById("agriculturalKnownTax").value);
-                    if (isNaN(t)) return;
+                    if (isNaN(t)) { invalidInput(); return; }
                     t = estimateIncomeFromTaxAgricultural(t);
                 }
                 const {totalTax: a, breakdown: l} = computeTaxAgricultural(t);
@@ -1269,7 +1306,7 @@
 
                 document.querySelectorAll('#specificResultsContent > div').forEach(el => el.classList.add('hidden'));
 
-                const formatInt = (num) => Math.round(num).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                const formatInt = (num) => Math.round(num).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
                 let taxableAmount = 0, totalTax = 0;
 
@@ -1329,6 +1366,7 @@
                     document.getElementById("agriDashSlabs").innerHTML = report.breakdown.map(slab => `<tr><td>${slab.range}</td><td class="text-right">${formatInt(slab.taxable)}</td><td class="text-right">${slab.rate}</td><td class="text-right">${formatInt(slab.tax)}</td></tr>`).join('');
                 }
 
+                lastSummary = buildSummary(calculatorType, taxableAmount, totalTax);
                 const summaryPanel = document.getElementById('calculationSummary');
                 if (taxableAmount > 0 || totalTax > 0) {
                     const wasHidden = summaryPanel.classList.contains('hidden');
@@ -1350,44 +1388,195 @@
                 }
             }
 
-            // PDF Generation Tool
+            // ============ Firm profile (edit these values) ============
+            const PROFILE = {
+                name: 'TMRAC Lahore',
+                tagline: 'Tax Consultancy & Advisory',
+                about: 'Professional tax consultants in Lahore helping individuals, AOPs and businesses stay compliant and plan their taxes with confidence.',
+                services: ['Income Tax Returns', 'Sales Tax', 'NTN / STRN Registration', 'Tax Advisory'],
+                phone: '',     // e.g. '+92 300 0000000'
+                email: '',     // e.g. 'info@tmrac.com'
+                website: '',   // e.g. 'https://tmrac.com'
+                address: 'Lahore, Pakistan'
+            };
+            const profileContactLine = () => [PROFILE.phone, PROFILE.email, PROFILE.website].filter(Boolean).join(' | ');
+            function renderProfile() {
+                const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+                const logo = document.querySelector('img[alt="TMRAC Corporate Logo"]').src;
+                const contacts = [
+                    PROFILE.phone && `<a href="tel:${esc(PROFILE.phone.replace(/[^+\d]/g, ''))}">${esc(PROFILE.phone)}</a>`,
+                    PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`,
+                    PROFILE.website && `<a href="${esc(PROFILE.website)}" target="_blank" rel="noopener">${esc(PROFILE.website)}</a>`,
+                    PROFILE.address && `<span>${esc(PROFILE.address)}</span>`
+                ].filter(Boolean).join('');
+                document.getElementById('firmProfile').innerHTML = `
+                    <img src="${esc(logo)}" alt="${esc(PROFILE.name)}" class="h-16 w-auto rounded-2xl bg-white p-1 object-contain"/>
+                    <div class="flex-1 min-w-[220px]">
+                        <p class="tag">${esc(PROFILE.tagline)}</p>
+                        <h3>${esc(PROFILE.name)}</h3>
+                        <p class="text-sm text-slate-300 mt-1">${esc(PROFILE.about)}</p>
+                        <div class="mt-2">${PROFILE.services.map(x => `<span class="profile-chip">${esc(x)}</span>`).join('')}</div>
+                    </div>
+                    <div class="profile-contact">${contacts}</div>
+                    <p class="w-full text-[11px] text-slate-400 border-t border-white/10 pt-3">Calculations are estimates for guidance only. Please consult a tax professional before filing.</p>`;
+                const pb = document.getElementById('preparedBy');
+                if (pb) pb.textContent = 'Prepared by ' + PROFILE.name + (profileContactLine() ? ' | ' + profileContactLine() : '');
+            }
+
+            // ============ Copy / Share / Report model ============
+            let lastSummary = { taxable: 0, tax: 0, text: '' };
+            const fmt = n => Math.round(n).toLocaleString('en-US');
+            const pkr = n => 'PKR ' + fmt(n);
+
+            function showToast(msg, isError) {
+                let t = document.getElementById('toast');
+                if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+                t.textContent = msg;
+                t.classList.toggle('error', !!isError);
+                t.classList.add('show');
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+            }
+            function invalidInput() { showToast('Please enter a valid amount first', true); }
+
+            async function copyText(text, label) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (e) {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+                    document.body.appendChild(ta); ta.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (_) {}
+                    ta.remove();
+                    if (!ok) { showToast('Copy failed - please select the text manually', true); return; }
+                }
+                showToast((label || 'Text') + ' copied');
+            }
+
+            function copyFigure(which) {
+                const v = which === 'tax' ? lastSummary.tax : lastSummary.taxable;
+                if (!lastSummary.text) return invalidInput();
+                copyText(String(Math.round(v)), which === 'tax' ? 'Tax ' + fmt(v) : 'Taxable income ' + fmt(v));
+            }
+            function copySummary() {
+                if (!lastSummary.text) return invalidInput();
+                copyText(lastSummary.text, 'Summary');
+            }
+            function shareWhatsApp() {
+                if (!lastSummary.text) return invalidInput();
+                window.open('https://wa.me/?text=' + encodeURIComponent(lastSummary.text), '_blank', 'noopener');
+            }
+
+            function resetAll() {
+                document.querySelectorAll('.calc-input').forEach(i => { i.value = ''; i.dispatchEvent(new Event('input')); });
+                lastSummary = { taxable: 0, tax: 0, text: '' };
+                hideDetailedView(true);
+                document.getElementById('calculationSummary').classList.add('hidden', 'scale-95', 'opacity-0');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function getDetailRows() {
+                const name = document.getElementById('taxpayerName').value.trim();
+                const cnic = document.getElementById('taxpayerCnic').value.trim();
+                if (!document.getElementById('toggleTaxpayerInfo').checked || !(name || cnic)) return [];
+                return [['Name', name || 'N/A'], ['CNIC / NTN', cnic || 'N/A']];
+            }
+
+            function buildReportModel(type) {
+                if (type === 'salaried') {
+                    const r = latestSalariedReport; if (r.income === undefined) return null;
+                    const rows = [['Total Yearly Salary', pkr(r.income)], ['Monthly Salary', pkr(r.monthlyIncome)], ['Tax-Free Medical Allowance', pkr(r.medical)]];
+                    if (r.otherExempt > 0) rows.push(['Other Tax-Free Allowances', pkr(r.otherExempt)]);
+                    rows.push(['Net Taxable Income', pkr(r.taxable)], ['Total Yearly Tax', pkr(r.tax)], ['Total Monthly Tax', pkr(r.monthlyTax)], ['Yearly Take-Home', pkr(r.netPayable)], ['Monthly Take-Home', pkr(r.monthlyNet)]);
+                    return { title: 'Salaried Individual', key: 'Total Yearly Tax', rows, head: ['#', 'Income Range (PKR)', 'Rate', 'Income in Bracket', 'Tax'], body: r.slabDetails.map(s => [s.index, s.range, s.rate, fmt(s.amount), fmt(s.tax)]) };
+                }
+                if (type === 'non-salaried') {
+                    const r = latestNonSalariedReport; if (r.income === undefined) return null;
+                    return { title: 'Individual / AOP Business', key: 'Total Tax to Pay', rows: [['Taxable Income', pkr(r.income)], ['Normal Tax', pkr(r.tax)], ['Extra Surcharge (10%)', pkr(r.surcharge)], ['Super Tax (10%)', pkr(r.superTax)], ['Total Tax to Pay', pkr(r.tax + r.surcharge + r.superTax)]], head: ['Income Range (PKR)', 'Rate', 'Tax in Bracket', 'Running Tax'], body: r.slabDetails.map(s => [s.range, s.rate, fmt(s.taxOnThisBracket), fmt(s.cumulativeTax)]) };
+                }
+                if (type === 'rent') {
+                    const r = latestRentReport; if (r.income === undefined) return null;
+                    return { title: 'Rental Income', key: 'Total Yearly Tax', rows: [['Total Yearly Rent', pkr(r.income)], ['Monthly Rent', pkr(r.monthlyIncome)], ['Total Yearly Tax', pkr(r.tax)], ['Monthly Tax', pkr(r.monthlyTax)]], head: ['Rent Bracket (PKR)', 'Taxable Amount', 'Rate', 'Tax'], body: r.breakdown.map(s => [s.range, fmt(s.taxable), s.rate, fmt(s.tax)]) };
+                }
+                if (type === 'agricultural') {
+                    const r = latestAgriculturalReport; if (r.income === undefined) return null;
+                    return { title: 'Agricultural Income', key: 'Agricultural Tax to Pay', rows: [['Total Farming Income', pkr(r.income)], ['Agricultural Tax to Pay', pkr(r.tax)]], head: ['Income Bracket (PKR)', 'Income in Bracket', 'Rate', 'Tax'], body: r.breakdown.map(s => [s.range, fmt(s.taxable), s.rate, fmt(s.tax)]) };
+                }
+                return null;
+            }
+
+            function buildSummary(type, taxable, tax) {
+                const m = buildReportModel(type);
+                if (!m) return { taxable: 0, tax: 0, text: '' };
+                const lines = ['TMRAC Tax Calculation - TY 2027', m.title, ''];
+                getDetailRows().forEach(([k, v]) => lines.push(k + ': ' + v));
+                m.rows.forEach(([k, v]) => lines.push(k + ': ' + v));
+                lines.push('', 'Prepared by ' + PROFILE.name + (profileContactLine() ? ' | ' + profileContactLine() : ''));
+                return { taxable, tax, text: lines.join('\n') };
+            }
+
+            // Live "Rs. 1,200,000" hint under every amount field
+            document.querySelectorAll('input[type=number].calc-input').forEach(inp => {
+                const hint = document.createElement('div');
+                hint.className = 'fmt-hint';
+                inp.insertAdjacentElement('afterend', hint);
+                inp.addEventListener('input', () => {
+                    const v = parseFloat(inp.value);
+                    hint.textContent = (isNaN(v) || v === 0) ? '' : 'Rs. ' + v.toLocaleString('en-US');
+                });
+            });
+
+            // PDF: real selectable/copyable text (no screenshot)
             function generatePDF() {
                 if (document.getElementById("unifiedResultsDashboard").classList.contains('hidden')) {
                     alert("Please generate the full report first before downloading PDF.");
                     return;
                 }
-                const {jsPDF} = window.jspdf;
-                const doc = new jsPDF('p','pt','a4');
-                const element = document.getElementById('printableDashboard');
-                const loadingText = document.createElement('div');
-                loadingText.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-900/90 text-white text-sm py-4 px-8 rounded-2xl z-50 font-bold shadow-2xl flex items-center gap-3';
-                loadingText.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Creating PDF...';
-                document.body.appendChild(loadingText);
+                const m = buildReportModel(currentCalculator);
+                if (!m) return invalidInput();
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'pt', 'a4');
+                const W = doc.internal.pageSize.getWidth();
+                const margin = { left: 40, right: 40 };
+                let y = 40;
+                try {
+                    const img = document.querySelector('#printableDashboard img');
+                    const c = document.createElement('canvas');
+                    c.width = img.naturalWidth; c.height = img.naturalHeight;
+                    c.getContext('2d').drawImage(img, 0, 0);
+                    const h = 44, w = h * img.naturalWidth / img.naturalHeight;
+                    doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', (W - w) / 2, y, w, h);
+                    y += h + 16;
+                } catch (e) { y += 6; }
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 23, 42);
+                doc.text('TAX CALCULATION REPORT - TY 2027', W / 2, y, { align: 'center' });
+                y += 16;
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(100);
+                doc.text(m.title + '  |  Generated: ' + new Date().toLocaleString('en-GB'), W / 2, y, { align: 'center' });
 
-                html2canvas(element, { scale: 2, useCORS: true, allowTaint: true, logging: false }).then(canvas => {
-                    const imgData = canvas.toDataURL('image/png');
-                    const imgWidth = doc.internal.pageSize.getWidth() - 40;
-                    const pageHeight = doc.internal.pageSize.getHeight();
-                    const imgHeight = canvas.height * imgWidth / canvas.width;
-                    let heightLeft = imgHeight;
-                    let position = 20;
-
-                    doc.addImage(imgData, 'PNG', 20, position, imgWidth, imgHeight);
-                    heightLeft -= pageHeight;
-                    while (heightLeft >= 0) {
-                        position = heightLeft - imgHeight;
-                        doc.addPage();
-                        doc.addImage(imgData, 'PNG', 20, position, imgWidth, imgHeight);
-                        heightLeft -= pageHeight;
-                    }
-                    document.body.removeChild(loadingText);
-                    doc.save('TMRAC_Tax_Calculation_2027.pdf');
-                }).catch(err => {
-                    console.error(err);
-                    document.body.removeChild(loadingText);
-                    alert('Error creating PDF. Please make sure images are fully loaded.');
+                const hl = d => {
+                    if (d.section === 'body' && /^[\d,%]+$/.test(String(d.cell.raw))) d.cell.styles.halign = 'right';
+                    if (d.section === 'head' && d.column.index > 0) d.cell.styles.halign = 'right';
+                };
+                doc.autoTable({
+                    startY: y + 14, body: [...getDetailRows(), ...m.rows], theme: 'grid', margin,
+                    styles: { fontSize: 10, cellPadding: 6, textColor: [30, 41, 59] },
+                    columnStyles: { 0: { fontStyle: 'bold', fillColor: [241, 245, 249], cellWidth: 200 }, 1: { halign: 'right' } },
+                    didParseCell: d => { if (d.section === 'body' && d.row.raw[0] === m.key) { d.cell.styles.fillColor = [224, 231, 255]; d.cell.styles.fontStyle = 'bold'; } }
                 });
+                if (m.body.length) {
+                    doc.autoTable({
+                        startY: doc.lastAutoTable.finalY + 20, head: [m.head], body: m.body, margin, theme: 'striped',
+                        headStyles: { fillColor: [30, 41, 59] }, styles: { fontSize: 9, cellPadding: 5 }, didParseCell: hl
+                    });
+                }
+                doc.setFontSize(8); doc.setTextColor(140);
+                doc.text('Prepared by ' + PROFILE.name + (profileContactLine() ? ' | ' + profileContactLine() : '') + ' - automated estimate for tax year 2027.', W / 2, doc.internal.pageSize.getHeight() - 24, { align: 'center' });
+                doc.save('TMRAC_Tax_Calculation_2027.pdf');
             }
+
+            
 
             function printUnifiedResults() {
                 if (document.getElementById("unifiedResultsDashboard").classList.contains('hidden')) {
@@ -1398,6 +1587,7 @@
             }
 
             document.addEventListener('DOMContentLoaded', () => {
+                renderProfile();
                 switchCalculator('salaried');
                 toggleMedicalInput(); 
                 toggleTaxpayerFields();
