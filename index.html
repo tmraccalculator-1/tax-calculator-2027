@@ -604,7 +604,7 @@
                                         <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Total Tax to Pay</strong> <span class="font-mono font-black text-lg text-indigo-800" id="nsTotalTax"></span></p>
                                         <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Normal Tax Amount</strong> PKR <span id="nsNormalTax" class="font-mono font-semibold"></span></p>
                                         <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Extra Surcharge (10%)</strong> PKR <span id="nsSurcharge" class="font-mono font-semibold"></span></p>
-                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Super Tax (10%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
+                                        <p><strong class="text-slate-500 block text-[10px] uppercase tracking-widest mb-1">Super Tax u/s 4C (8%)</strong> PKR <span id="nsSuperTax" class="font-mono font-semibold"></span></p>
                                     </div>
                                 </div>
                                 <div class="print-section">
@@ -1000,7 +1000,7 @@
                     }
                 });
 
-                return { tax, surcharge: income > 10000000 ? tax * 0.10 : 0, superTax: income > 500000000 ? income * 0.10 : 0, slabDetails };
+                return { tax, surcharge: income > 10000000 ? tax * 0.10 : 0, superTax: income > SUPER_TAX_THRESHOLD ? income * SUPER_TAX_RATE : 0, slabDetails };
             }
 
             function estimateIncomeFromTaxNonSalaried(targetTax) {
@@ -1388,6 +1388,9 @@
                 }
             }
 
+            // Section 4C super tax, TY 2027: 8% of income above Rs 500 million (AOPs / business individuals)
+            const SUPER_TAX_RATE = 0.08, SUPER_TAX_THRESHOLD = 500000000;
+
             // ============ Firm profile (edit these values) ============
             const PROFILE = {
                 name: 'TMRAC Lahore',
@@ -1396,8 +1399,8 @@
                 services: ['Income Tax Returns', 'Sales Tax', 'NTN / STRN Registration', 'Tax Advisory'],
                 phone: '',     // e.g. '+92 300 0000000'
                 email: '',     // e.g. 'info@tmrac.com'
-                website: '',   // e.g. 'https://tmrac.com'
-                address: 'Lahore, Pakistan'
+                website: 'https://tmrc.com.pk/',
+                address: '246-A, HBFC, G.O.R - V Block A, Faisal Town, Lahore'
             };
             const profileContactLine = () => [PROFILE.phone, PROFILE.email, PROFILE.website].filter(Boolean).join(' | ');
             function renderProfile() {
@@ -1493,7 +1496,7 @@
                 }
                 if (type === 'non-salaried') {
                     const r = latestNonSalariedReport; if (r.income === undefined) return null;
-                    return { title: 'Individual / AOP Business', key: 'Total Tax to Pay', rows: [['Taxable Income', pkr(r.income)], ['Normal Tax', pkr(r.tax)], ['Extra Surcharge (10%)', pkr(r.surcharge)], ['Super Tax (10%)', pkr(r.superTax)], ['Total Tax to Pay', pkr(r.tax + r.surcharge + r.superTax)]], head: ['Income Range (PKR)', 'Rate', 'Tax in Bracket', 'Running Tax'], body: r.slabDetails.map(s => [s.range, s.rate, fmt(s.taxOnThisBracket), fmt(s.cumulativeTax)]) };
+                    return { title: 'Individual / AOP Business', key: 'Total Tax to Pay', rows: [['Taxable Income', pkr(r.income)], ['Normal Tax', pkr(r.tax)], ['Extra Surcharge (10%)', pkr(r.surcharge)], ['Super Tax u/s 4C (8%)', pkr(r.superTax)], ['Total Tax to Pay', pkr(r.tax + r.surcharge + r.superTax)]], head: ['Income Range (PKR)', 'Rate', 'Tax in Bracket', 'Running Tax'], body: r.slabDetails.map(s => [s.range, s.rate, fmt(s.taxOnThisBracket), fmt(s.cumulativeTax)]) };
                 }
                 if (type === 'rent') {
                     const r = latestRentReport; if (r.income === undefined) return null;
